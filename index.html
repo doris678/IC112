@@ -1,0 +1,130 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>資傳系 112 學年畢業資格自我檢查表</title>
+<meta name="claude:search" content="資訊傳播學系 112 學年入學生的線上畢業資格自我檢查表，分設計組與科技組。學生勾選及格科目，頁面自動加總學分並列出尚缺項目。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f6;--card:#fff;--ink:#17282a;--mute:#52686a;--line:#cbd9d8;--acc:#0b6b69;--on:#dff1ec;--warn:#a4321f;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a1b;--card:#172425;--ink:#e6efee;--mute:#9db3b3;--line:#30474a;--acc:#6fd0c4;--on:#1d3b39;--warn:#ff9c89;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101a1b;--card:#172425;--ink:#e6efee;--mute:#9db3b3;--line:#30474a;--acc:#6fd0c4;--on:#1d3b39;--warn:#ff9c89;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:20px 16px 140px}
+h1{font-size:1.5rem;line-height:1.35;margin:0 0 8px}p{margin:6px 0}a{color:var(--acc)}
+.f{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+input[type=text],input[type=number]{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px;max-width:100%}
+button{font:inherit;cursor:pointer;border:1px solid var(--acc);background:var(--card);color:var(--acc);border-radius:6px;padding:8px 18px}
+button[aria-pressed=true]{background:var(--acc);color:var(--card);font-weight:700}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:12px 0;padding:0 12px}
+summary{cursor:pointer;padding:12px 0;font-weight:700}
+summary span{float:right;font-weight:400;color:var(--warn)}summary span.ok{color:var(--acc)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;padding-bottom:12px}
+label.c{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+label.c{align-items:center}label.c.v1{background:var(--on);border-color:var(--acc)}label.c.v2{border:2px dashed var(--acc)}
+label.c select,#q{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px}
+label.c span{flex:1}[hidden]{display:none!important}
+.ov{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card);font-size:.9rem}
+th,td{border:1px solid var(--line);padding:5px 6px;text-align:left}td button{border:0;padding:0;text-align:left;text-decoration:underline;background:none}
+td.ok{color:var(--acc)}td.no{color:var(--warn)}
+label.c b{font-weight:400;color:var(--mute);white-space:nowrap}
+small{color:var(--mute)}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--acc);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+footer div{max-width:850px;margin:auto}progress{width:100%;accent-color:var(--acc)}
+#res li{color:var(--warn)}
+@media print{footer{display:none}body{background:#fff}details{break-inside:auto}label.c{break-inside:avoid}}
+</style></head><body><main>
+<h1>資訊傳播學系畢業資格自我檢查表<br>112 學年入學適用</h1>
+<ol><li>打開你的歷年成績單。</li><li>選擇組別，把每科設為「已及格」（60 分以上）或「修課中」。</li><li>看下方總覽，確認還缺什麼。</li></ol><p><a href="https://www.yzu.edu.tw/admin/aa/files/COURSES/702IC/112IC.docx" target="_blank" rel="noopener">112 學年必選修科目表（教務處）</a></p>
+<p><small>填寫內容只存在你這台裝置的瀏覽器，不會傳送給系上。本表供自我檢查，實際畢業資格以學校審查為準。</small></p>
+<p><small>表單版本 2026.12.23<span id="today"></span></small></p><div class="f"><input type="text" id="sid" placeholder="學號" aria-label="學號"><input type="text" id="nm" placeholder="姓名" aria-label="姓名"></div>
+<div class="f"><button data-g="d">設計組</button><button data-g="t">科技組</button></div>
+<p id="need" role="alert"><strong>請先選擇上方的組別，才能開始勾選科目。</strong></p>
+<div id="main2" hidden><h2 id="verdict"></h2><div class="ov" id="ov"></div>
+<p><small>畢業需 128 學分。各類最低要求之外的「自由學分」也要修滿，可來自超過下限的系上選修、服務學習與其他認列學分。</small></p>
+<div class="f"><input type="text" id="q" placeholder="搜尋課號或科目名稱" aria-label="搜尋課號或科目名稱"><label><input type="checkbox" id="only"> 只看尚未及格</label></div>
+<div id="form"></div>
+<details open><summary>尚未完成的科目與學分</summary><div id="res" aria-live="polite"></div></details>
+<details><summary>成績有疑問請洽開課單位</summary><p>國際語文中心（七館2樓 70210R）：英文、英語檢定、第二外語<br>通識中心（五館5樓 5506R）：國文、通識、經典選讀<br>體育室（休閒中心2樓 9A201R）：體育、興趣選項體育<br>學務處（活動中心3樓 8301R）：服務學習<br>資傳系（五館4樓 5413R）：系上必選修科目</p></details>
+</div>
+<p><button id="rs">清除全部紀錄</button></p>
+</main>
+<footer><div><strong id="tot"></strong><progress id="bar" max="128" value="0"></progress></div></footer>
+<script>
+const P=s=>s.split(';').map(x=>{const[i,n,c]=x.split('|');return{i,n,c:+c}});
+const com=P('c1|國文（一）|2;c2|國文（二）|2;w1|基礎程式設計／AI程式設計－Web Programming (一)|2;w2|基礎程式設計／AI程式設計－Web Programming (二)|2;cl|經典選讀|2');
+const eng=P('e1|英語（一）|2;e2|英語（二）|2;t1|主題式英語課程（第 1 門）|0;t2|主題式英語課程（第 2 門）|0;t3|主題式英語課程（第 3 門）|0;t4|主題式英語課程（第 4 門）|0;t5|主題式英語課程（第 5 門）|0;ex|英語檢定|1');
+const ge=P('g1|人文藝術類 (LE)|2;g2|自然科學類 (GN)|2;g3|社會科學類 (GS)|2;g4|生命科學類 (LS)|2;g5|通識跨域 (ID)|2');
+const pe=P('p1|大一體育(上)|0;p2|大一體育(下)|0;p3|興趣選項體育課程（第1門）|0;p4|興趣選項體育課程（第2門）|0');
+const dep=P('IC120|數位影像處理|3;IC151|設計概論|3;IC181|資訊概論|3;IC186|網頁程式設計|3;IC291|人機互動概論|3;IC324|跨媒體整合|3;IC341|數位音像設計基礎|3;IC464|專題製作(一)|4;IC465|專題製作(二)|4');
+const dR=P('IC145|藝術基礎(一)：素描|3;IC168|藝術基礎(二)：創意素描|3;IC175|設計史|3;IC191|色彩學|3;IC194|動畫概論|3;IC204|平面設計|3;IC205|電腦繪圖|3;IC212|程式設計|3;IC336|程式設計實習|0');
+const tR=P('IC172|資料結構|3;IC184|程式設計(一)|3;IC192|程式設計(二)|3;IC200|程式設計實習(二)|0;IC238|視窗應用程式設計|3;IC248|線性代數|3;IC286|程式設計實習(一)|0;IC342|遊戲程式設計|3');
+const dE=P('IC116|攝影學|3;IC189|複合媒材設計|3;IC249|文創產業個案|3;IC256|創意方法|3;IC272|設計繪畫|3;IC322|影視製作專題|3;IC326|作品集設計與展現|3;IC328|電子商務|3;IC335|3D電腦繪圖|3;IC337|3D電腦動畫|3;IC347|影視視覺特效|3;IC349|使用者介面設計|3;IC413|文案與創意|3;IC415|影片行銷|3;IC416|互動式投影設計|3;IC419|進階使用者介面設計|3;IC421|數位廣告行銷與創意實務|3;IC424|資訊傳播新興議題|3;IC425|進階互動式投影設計|3');
+const tE=P('IC190|行動裝置程式設計|3;IC196|混合實境|3;IC224|普通物理學|3;IC257|網際網路程式設計|3;IC261|網路資料庫系統|3;IC271|電腦圖學|3;IC275|Java程式設計|3;IC287|微積分概論|3;IC297|展示科技應用|3;IC298|資訊隱私|3;IC334|手機遊戲設計|3;IC338|網頁遊戲程式設計|3;IC343|網站設計專題|3;IC344|人機互動實務|3;IC346|虛擬實境|3;IC387|人工智慧概論|3;IC400|Python程式設計|3;IC420|機器學習概論|3');
+const sh=P('IC225|互動腳本製作|3;IC242|電玩企劃|3;IC250|電玩製作|3;IC296|創意媒體實務應用|2;IC293|電子商務法律實務|3;IC300|科技英文|3;IC329|社群媒體專題|3;IC331|網路社群媒體分析|3;IC339|敘事與故事|3;IC340|多媒體概論|3;IC348|資訊傳播科技創新應用|3;IC350|科技行銷|3;IC362|智慧財產權|3;IC411|公開演講和演示技巧|3;IC418|遊戲設計策略與理論|3;IC454|資訊傳播專題(一)|3;IC456|資訊傳播專題(二)|3;IC466|專業實習（一）|4;IC467|專業實習（二）|4;IC468|專案研究（一）|3;IC469|專案研究（二）|3;IC422|互動式人工智慧應用開發實務|3;IC423|人工智慧與創造力|3');
+const K='yzu-ic112';
+const T={};[['大一上','c1 e1 p1 IC181 IC151 IC145 IC175 IC212 IC336 IC184 IC286'],['大一下','c2 e2 p2 IC120 IC341 IC168 IC191 IC192 IC200 IC248'],['大二','p3 p4'],['大二上','IC205 IC194 IC238 IC172'],['大二下','IC186 IC291 IC204 IC342'],['大三下','IC324'],['大四上','IC464'],['大四下','IC465']].forEach(([t,l])=>l.split(' ').forEach(i=>T[i]=t));
+const Q={IC465:'專題製作(一)',IC322:'數位音像設計基礎',IC194:'數位音像設計基礎',IC425:'互動式投影設計'};let S={g:'',on:{},x:{},tc:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)))}catch(e){}
+S.g='';S.tc=S.tc||{};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=i=>document.getElementById(i);
+const wear=(v,t)=>({i:v,n:'IC417 穿戴式科技設計（含舊課號 IC294）列入'+t,c:3});
+function secs(){const d=S.g=='d',own=d?'設計組':'科技組',oth=d?'科技組':'設計組';return[
+['校共同必修（10 學分）',com,'all'],
+['英文必修（10 學分）',eng,'eng','主題式英語（主題須不同）每門 1 或 2 學分，累積至少 5 學分；請逐門選擇學分數。超過 5 學分的部分計入 128 畢業學分（列自由學分）。大一英語能力後測 TOEIC 模擬測驗未達 350 分者，須修「應試加強班」(EL260)，達 350 分後才能修其他主題式英語。外國學生經國際語言文化中心審核通過，可改修華語 10 學分（含華語檢定 1 學分）。'],
+['通識（10 學分）',ge,'all','每一類修一門即可，超修不列入畢業學分。「通識跨域」可選通識講座、微課自主學習或在地多元文化課群；外籍生及英語學士班學生依各院規定，仍從四大類選課。'],
+['體育（4 門）',pe,'all'],
+['系必修（9 門 29 學分）',dep,'all'],
+[own+(d?'必修（9 門 24 學分）':'必修（8 門 18 學分）'),d?dR:tR,'all'],
+[own+'選修＋系共同選修（至少 12 學分）',[...(d?dE:tE),...sh,wear('wa','本區')],12,'穿戴式科技設計只能擇一區列入。'],
+[oth+'選修＋'+oth+'必修（至少 6 學分）',[...(d?tE:dE),...(d?tR:dR).filter(x=>x.c&&x.i!='IC212'),wear('wb','本區')],6,S.g=='t'?'修設計組的「IC212 程式設計」不可計入本區的 6 學分。':''],
+['其他可列入畢業的學分',P('sv|服務學習（非必修，列自由選修）|1'),0,'服務學習已取消必修，修得的學分列自由選修。軍訓學分不計入畢業學分。']]}
+const who=['國文、經典選讀洽通識中心（五館 5506R）；程式設計洽資傳系（五館 5413R）','國際語文中心（七館 70210R）','通識中心（五館 5506R）','體育室（休閒中心 9A201R）','資傳系（五館 5413R）','資傳系（五館 5413R）','資傳系（五館 5413R）','資傳系（五館 5413R）'];
+function draw(){
+document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==S.g));
+$('need').hidden=!!S.g;$('main2').hidden=!S.g;document.querySelector('footer').hidden=!S.g;if(!S.g)return;
+$('form').innerHTML=secs().map((s,k)=>`<details id="d${k}" ${k<6?'open':''}><summary>${s[0]}<span id="s${k}"></span></summary>${k==7?`<p><small>白話說：請至少修 6 學分${S.g=='d'?'科技組':'設計組'}的課。</small></p>`:''}${s[3]?`<p><small>${s[3]}</small></p>`:''}<div class="g">${s[1].map(c=>`<label class="c v${+S.on[c.i]||0}"><span>${/^IC/.test(c.i)?c.i+' ':''}${c.n}${/^t\d/.test(c.i)?'':` <small>${c.c} 學分</small>`}${T[c.i]?`<small>｜建議${T[c.i]}</small>`:''}${Q[c.i]?`<br><small>擋修：須先修「${Q[c.i]}」達 60 分</small>`:''}</span>${/^t\d/.test(c.i)?`<select data-tc="${c.i}" aria-label="${c.n}學分數">${[['','選學分'],['1','1 學分'],['2','2 學分']].map(([v,t])=>`<option value="${v}" ${(S.tc[c.i]||'')==v?'selected':''}>${t}</option>`).join('')}</select>`:''}<select data-i="${c.i}" aria-label="${c.n}修課狀態">${['未修','已及格','修課中'].map((t,v)=>`<option value="${v}" ${(+S.on[c.i]||0)==v?'selected':''}>${t}</option>`).join('')}</select></label>`).join('')}</div>${k==8?'<p><label>第二外語、本系碩士班課程（限大三以上修讀，不含在職專班）等其他「已取得」學分<br><input type="number" id="other" min="0" max="128" inputmode="numeric"></label></p>':''}</details>`).join('');
+$('other').value=S.x.other||'';
+document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==S.g));calc();filter()}
+function count(plan){
+const has=i=>+S.on[i]==1||(plan&&+S.on[i]==2),seen={},other=Math.max(0,+S.x.other||0);let total=other;
+const rows=secs().map((s,k)=>{let cr=0,left=[];s[1].forEach(c=>{if(!has(c.i)){left.push(c.n+(+S.on[c.i]==2?'（修課中）':''));return}cr+=c.c;if(!seen[c.i]){seen[c.i]=1;total+=c.c}});
+let ok;if(k==1){const ts=eng.filter(c=>/^t/.test(c.i)),th=ts.reduce((a,c)=>a+(has(c.i)?+S.tc[c.i]||0:0),0),add=th;cr+=add;total+=add;
+ok=has('e1')&&has('e2')&&has('ex')&&th>=5;left=left.filter(n=>!n.startsWith('主題式'));if(th<5)left.push('主題式英語尚差 '+(5-th)+' 學分');if(ts.some(c=>+S.on[c.i]&&!S.tc[c.i]))left.push('有主題式英語尚未選學分數')}
+return{name:s[0],need:s[2],cr,left,ok}}).slice(0,8);
+const req=[10,10,10,0,29,S.g=='d'?24:18,12,6];
+rows.forEach((r,k)=>{r.req=req[k];if(k!=1)r.ok=r.need=='all'?!r.left.length:r.cr>=r.need;if(k==3){r.cr=4-r.left.length;r.req=4}});
+const base=req.reduce((a,b)=>a+b),used=rows.reduce((a,r,k)=>a+(k==3?0:Math.min(r.cr,req[k])),0),free=total-used;
+rows.push({name:'自由學分',cr:free,req:128-base,ok:free>=128-base,left:[]});
+return{rows,total}}
+function calc(){
+const a=count(false),p=count(true),miss=[];
+const state=k=>a.rows[k].ok?'完成':p.rows[k].ok?'修完本學期可完成':'尚缺';
+$('ov').innerHTML='<table><tr><th>類別</th><th>已及格／應修</th><th>修課中</th><th>狀態</th></tr>'+a.rows.map((r,k)=>`<tr><td><button data-go="${Math.min(k,8)}">${r.name.replace(/（.*/,'')}</button></td><td>${r.cr}／${r.req}${k==3?' 門':''}</td><td>${p.rows[k].cr-r.cr}</td><td class="${r.ok?'ok':'no'}">${state(k)}</td></tr>`).join('')+'</table>';
+a.rows.forEach((r,k)=>{if(k<8){const e=$('s'+k);e.textContent=state(k);e.className=r.ok?'ok':''}
+if(r.ok)return;const short=r.need=='all'||r.need=='eng'?r.left.join('、'):'尚差 '+(r.req-r.cr)+' 學分';
+miss.push(`${r.name}：${short}${p.rows[k].ok?'。修課中科目全部及格即可完成':''}${who[k]?`<br><small>洽詢：${who[k]}</small>`:''}`)});
+if(a.total<128)miss.push('畢業總學分：尚差 '+(128-a.total)+' 學分');
+const done=r=>r.total>=128&&r.rows.every(x=>x.ok);
+$('verdict').textContent=done(a)?'依填寫內容，畢業條件已達成':done(p)?'修課中科目全部及格，即可達成畢業條件':'目前尚未達成畢業條件';
+$('tot').textContent=`已及格 ${a.total}／128 學分`+(p.total>a.total?`，加修課中共 ${p.total}`:'');
+$('bar').value=Math.min(a.total,128);
+$('res').innerHTML=miss.length?'<ul>'+miss.map(m=>'<li>'+m+'</li>').join('')+'</ul>':'<p>依你填寫的內容，各項畢業條件皆已達成。</p>'}
+function filter(){const q=$('q').value.trim().toLowerCase(),o=$('only').checked;
+document.querySelectorAll('label.c').forEach(l=>{const s=l.querySelector('select');l.hidden=(q&&!l.querySelector('span').textContent.toLowerCase().includes(q))||(o&&s.value=='1')});
+if(q)document.querySelectorAll('#form details').forEach(d=>d.open=!!d.querySelector('label.c:not([hidden])'))}
+document.addEventListener('change',e=>{const t=e.target.dataset.tc;if(t){S.tc[t]=e.target.value;save();calc();return}
+const i=e.target.dataset.i;if(!i)return;const v=+e.target.value;S.on[i]=v;e.target.closest('label').className='c v'+v;
+const o={wa:'wb',wb:'wa'}[i];if(o&&v){S.on[o]=0;const s=document.querySelector(`[data-i=${o}]`);s.value=0;s.closest('label').className='c v0'}save();calc();filter()});
+document.addEventListener('click',e=>{const k=e.target.dataset.go;if(k!=null){$('q').value='';filter();const d=$('d'+k);d.open=true;d.scrollIntoView()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id=='other'){S.x.other=t.value;save();calc()}if(t.id=='sid'||t.id=='nm'){S.x[t.id]=t.value;save()}if(t.id=='q'||t.id=='only')filter()});
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{S.g=b.dataset.g;S.picked=1;save();draw()});
+$('today').textContent='　檢查日期 '+new Date().toLocaleDateString('zh-TW');
+let armed=false;$('rs').onclick=()=>{if(!armed){armed=true;$('rs').textContent='再按一次確認清除';return}armed=false;$('rs').textContent='清除全部紀錄';S={g:S.g,picked:S.picked,on:{},x:{},tc:{}};$('sid').value=$('nm').value='';save();draw()};
+$('sid').value=S.x.sid||'';$('nm').value=S.x.nm||'';
+addEventListener('beforeprint',()=>document.querySelectorAll('label.c').forEach(l=>l.hidden=false));
+addEventListener('afterprint',filter);
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+draw();
+</script></body></html>
